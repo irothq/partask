@@ -1,0 +1,145 @@
+{
+  "@context": "https://irot.com/partask/v0.1/context.jsonld",
+  "@type": "Request",
+  "specVersion": "0.1",
+  "id": "urn:uuid:c51caca2-e032-5260-a166-b9c4b3a10237",
+  "issued": "2026-11-09T09:40:00+01:00",
+  "status": "issued",
+  "language": "es",
+  "responseBy": "2026-11-18",
+  "requester": {
+    "organization": "Ejemplo Maquinaria S.L.",
+    "email": "compras@example.es",
+    "country": "ES",
+    "reference": "SOL-2026-0231"
+  },
+  "part": {
+    "designation": "Soporte",
+    "partNumber": "EJ-7740",
+    "drawing": {
+      "number": "P-7740",
+      "revision": "C"
+    }
+  },
+  "material": {
+    "standard": "EN 573-3",
+    "designation": "EN AW-6082",
+    "condition": "T6",
+    "form": "Placa 20 mm"
+  },
+  "generalTolerance": {
+    "standard": "ISO 2768",
+    "designation": "mK"
+  },
+  "features": [
+    {
+      "id": "S1",
+      "kind": "dimension",
+      "balloon": "1",
+      "nominal": "80",
+      "unit": "mm",
+      "upper": "0.05",
+      "lower": "-0.05",
+      "critical": true
+    },
+    {
+      "id": "S2",
+      "kind": "dimension",
+      "balloon": "2",
+      "nominal": "10",
+      "unit": "mm",
+      "diameter": true,
+      "upper": "0.015",
+      "lower": "0",
+      "fitClass": "H7"
+    },
+    {
+      "id": "S3",
+      "kind": "geometric",
+      "balloon": "3",
+      "characteristic": "flatness",
+      "tolerance": "0.02",
+      "unit": "mm",
+      "critical": true
+    },
+    {
+      "id": "S4",
+      "kind": "geometric",
+      "balloon": "4",
+      "characteristic": "perpendicularity",
+      "tolerance": "0.05",
+      "unit": "mm",
+      "datums": [
+        "A"
+      ]
+    },
+    {
+      "id": "S5",
+      "kind": "roughness",
+      "balloon": "5",
+      "parameter": "Ra",
+      "max": "1.6",
+      "unit": "µm"
+    },
+    {
+      "id": "S6",
+      "kind": "thread",
+      "balloon": "6",
+      "designation": "M8-6H",
+      "length": "15"
+    }
+  ],
+  "treatments": [
+    {
+      "id": "T1",
+      "kind": "coating",
+      "designation": "Anodizado incoloro",
+      "order": 1,
+      "parameters": [
+        {
+          "name": "thickness",
+          "min": "15",
+          "max": "20",
+          "unit": "µm"
+        }
+      ]
+    }
+  ],
+  "quantities": [
+    {
+      "quantity": "25",
+      "unit": "C62"
+    }
+  ],
+  "delivery": {
+    "firstDate": "2027-02-05",
+    "lastDate": "2027-02-19"
+  },
+  "certificates": [
+    {
+      "kind": "EN10204-3.1",
+      "scope": "material"
+    },
+    {
+      "kind": "REACH"
+    }
+  ],
+  "inspectionPlan": {
+    "items": [
+      {
+        "feature": "S1",
+        "method": "Máquina de medir por coordenadas",
+        "sampling": "100 %"
+      },
+      {
+        "feature": "S3",
+        "method": "Planitud sobre mármol",
+        "sampling": "5 por lote"
+      }
+    ],
+    "resultsFormat": "CSV"
+  },
+  "packaging": {
+    "description": "Piezas separadas con papel, sin contacto entre superficies anodizadas"
+  }
+}

@@ -1,0 +1,887 @@
+{
+  "specVersion": "0.1",
+  "cases": [
+    {
+      "id": "OK-buchse",
+      "document": "dokumente/OK-buchse/request.json",
+      "request": null,
+      "readable": true,
+      "valid": true,
+      "mustReport": [],
+      "onlyThese": true
+    },
+    {
+      "id": "OK-welle-entwurf",
+      "document": "dokumente/OK-welle-entwurf/request.json",
+      "request": null,
+      "readable": true,
+      "valid": true,
+      "mustReport": [
+        "RQ090"
+      ],
+      "onlyThese": true
+    },
+    {
+      "id": "OK-flansch",
+      "document": "dokumente/OK-flansch/request.json",
+      "request": null,
+      "readable": true,
+      "valid": true,
+      "mustReport": [],
+      "onlyThese": true
+    },
+    {
+      "id": "OK-buchse-antwort",
+      "document": "dokumente/OK-buchse-antwort/response.json",
+      "request": "dokumente/OK-buchse-antwort/request.json",
+      "readable": true,
+      "valid": true,
+      "mustReport": [],
+      "onlyThese": true
+    },
+    {
+      "id": "RQ001-schema",
+      "document": "dokumente/RQ001-schema/request.json",
+      "request": null,
+      "readable": true,
+      "valid": false,
+      "mustReport": [
+        "RQ001"
+      ],
+      "onlyThese": false
+    },
+    {
+      "id": "RQ002-art",
+      "document": "dokumente/RQ002-art/request.json",
+      "request": null,
+      "readable": true,
+      "valid": false,
+      "mustReport": [
+        "RQ002"
+      ],
+      "onlyThese": false
+    },
+    {
+      "id": "RQ010-abmass",
+      "document": "dokumente/RQ010-abmass/request.json",
+      "request": null,
+      "readable": true,
+      "valid": false,
+      "mustReport": [
+        "RQ010"
+      ],
+      "onlyThese": false
+    },
+    {
+      "id": "RQ011-ohne_toleranz",
+      "document": "dokumente/RQ011-ohne_toleranz/request.json",
+      "request": null,
+      "readable": true,
+      "valid": true,
+      "mustReport": [
+        "RQ011"
+      ],
+      "onlyThese": false
+    },
+    {
+      "id": "RQ012-nur_klasse",
+      "document": "dokumente/RQ012-nur_klasse/request.json",
+      "request": null,
+      "readable": true,
+      "valid": true,
+      "mustReport": [
+        "RQ012"
+      ],
+      "onlyThese": false
+    },
+    {
+      "id": "RQ013-min_max",
+      "document": "dokumente/RQ013-min_max/request.json",
+      "request": null,
+      "readable": true,
+      "valid": false,
+      "mustReport": [
+        "RQ013"
+      ],
+      "onlyThese": false
+    },
+    {
+      "id": "RQ013-min_max_behandlung",
+      "document": "dokumente/RQ013-min_max_behandlung/request.json",
+      "request": null,
+      "readable": true,
+      "valid": false,
+      "mustReport": [
+        "RQ013"
+      ],
+      "onlyThese": false
+    },
+    {
+      "id": "RQ020-doppelt",
+      "document": "dokumente/RQ020-doppelt/request.json",
+      "request": null,
+      "readable": true,
+      "valid": false,
+      "mustReport": [
+        "RQ020"
+      ],
+      "onlyThese": false
+    },
+    {
+      "id": "RQ021-anhang_unbekannt",
+      "document": "dokumente/RQ021-anhang_unbekannt/request.json",
+      "request": null,
+      "readable": true,
+      "valid": false,
+      "mustReport": [
+        "RQ021"
+      ],
+      "onlyThese": false
+    },
+    {
+      "id": "RQ022-pruefpunkt_unbekannt",
+      "document": "dokumente/RQ022-pruefpunkt_unbekannt/request.json",
+      "request": null,
+      "readable": true,
+      "valid": false,
+      "mustReport": [
+        "RQ022"
+      ],
+      "onlyThese": false
+    },
+    {
+      "id": "RQ023-rolle",
+      "document": "dokumente/RQ023-rolle/request.json",
+      "request": null,
+      "readable": true,
+      "valid": true,
+      "mustReport": [
+        "RQ023"
+      ],
+      "onlyThese": false
+    },
+    {
+      "id": "RQ030-anhang_fehlt",
+      "document": "dokumente/RQ030-anhang_fehlt/request.json",
+      "request": null,
+      "readable": true,
+      "valid": true,
+      "mustReport": [
+        "RQ030"
+      ],
+      "onlyThese": false
+    },
+    {
+      "id": "RQ031-pruefsumme",
+      "document": "dokumente/RQ031-pruefsumme/request.json",
+      "request": null,
+      "readable": true,
+      "valid": false,
+      "mustReport": [
+        "RQ031"
+      ],
+      "onlyThese": false
+    },
+    {
+      "id": "RQ032-groesse",
+      "document": "dokumente/RQ032-groesse/request.json",
+      "request": null,
+      "readable": true,
+      "valid": false,
+      "mustReport": [
+        "RQ032"
+      ],
+      "onlyThese": false
+    },
+    {
+      "id": "RQ033-pfad",
+      "document": "dokumente/RQ033-pfad/request.json",
+      "request": null,
+      "readable": true,
+      "valid": false,
+      "mustReport": [
+        "RQ033"
+      ],
+      "onlyThese": false
+    },
+    {
+      "id": "RQ040-step_kaputt",
+      "document": "dokumente/RQ040-step_kaputt/request.json",
+      "request": null,
+      "readable": true,
+      "valid": false,
+      "mustReport": [
+        "RQ040"
+      ],
+      "onlyThese": false
+    },
+    {
+      "id": "RQ041-step_ap214",
+      "document": "dokumente/RQ041-step_ap214/request.json",
+      "request": null,
+      "readable": true,
+      "valid": true,
+      "mustReport": [
+        "RQ041"
+      ],
+      "onlyThese": false
+    },
+    {
+      "id": "RQ042-einheit",
+      "document": "dokumente/RQ042-einheit/request.json",
+      "request": null,
+      "readable": true,
+      "valid": false,
+      "mustReport": [
+        "RQ042"
+      ],
+      "onlyThese": false
+    },
+    {
+      "id": "RQ045-qif_kaputt",
+      "document": "dokumente/RQ045-qif_kaputt/request.json",
+      "request": null,
+      "readable": true,
+      "valid": false,
+      "mustReport": [
+        "RQ045"
+      ],
+      "onlyThese": false
+    },
+    {
+      "id": "RQ045-qif_doctype",
+      "document": "dokumente/RQ045-qif_doctype/request.json",
+      "request": null,
+      "readable": true,
+      "valid": false,
+      "mustReport": [
+        "RQ045"
+      ],
+      "onlyThese": false
+    },
+    {
+      "id": "RQ046-qif_version",
+      "document": "dokumente/RQ046-qif_version/request.json",
+      "request": null,
+      "readable": true,
+      "valid": true,
+      "mustReport": [
+        "RQ046"
+      ],
+      "onlyThese": false
+    },
+    {
+      "id": "RQ050-werkstoffnummer",
+      "document": "dokumente/RQ050-werkstoffnummer/request.json",
+      "request": null,
+      "readable": true,
+      "valid": false,
+      "mustReport": [
+        "RQ050"
+      ],
+      "onlyThese": false
+    },
+    {
+      "id": "RQ051-ohne_werkstoff",
+      "document": "dokumente/RQ051-ohne_werkstoff/request.json",
+      "request": null,
+      "readable": true,
+      "valid": false,
+      "mustReport": [
+        "RQ051"
+      ],
+      "onlyThese": false
+    },
+    {
+      "id": "RQ052-werkstoff_ohne_norm",
+      "document": "dokumente/RQ052-werkstoff_ohne_norm/request.json",
+      "request": null,
+      "readable": true,
+      "valid": true,
+      "mustReport": [
+        "RQ052"
+      ],
+      "onlyThese": false
+    },
+    {
+      "id": "RQ053-werkstoff_unscharf",
+      "document": "dokumente/RQ053-werkstoff_unscharf/request.json",
+      "request": null,
+      "readable": true,
+      "valid": true,
+      "mustReport": [
+        "RQ053"
+      ],
+      "onlyThese": false
+    },
+    {
+      "id": "RQ060-datum",
+      "document": "dokumente/RQ060-datum/request.json",
+      "request": null,
+      "readable": true,
+      "valid": false,
+      "mustReport": [
+        "RQ060"
+      ],
+      "onlyThese": false
+    },
+    {
+      "id": "RQ060-issued_datum",
+      "document": "dokumente/RQ060-issued_datum/request.json",
+      "request": null,
+      "readable": true,
+      "valid": false,
+      "mustReport": [
+        "RQ060"
+      ],
+      "onlyThese": false
+    },
+    {
+      "id": "RQ060-issued_stunde",
+      "document": "dokumente/RQ060-issued_stunde/request.json",
+      "request": null,
+      "readable": true,
+      "valid": false,
+      "mustReport": [
+        "RQ060"
+      ],
+      "onlyThese": false
+    },
+    {
+      "id": "RQ061-datum_vorher",
+      "document": "dokumente/RQ061-datum_vorher/request.json",
+      "request": null,
+      "readable": true,
+      "valid": false,
+      "mustReport": [
+        "RQ061"
+      ],
+      "onlyThese": false
+    },
+    {
+      "id": "RQ062-lieferfolge",
+      "document": "dokumente/RQ062-lieferfolge/request.json",
+      "request": null,
+      "readable": true,
+      "valid": false,
+      "mustReport": [
+        "RQ062"
+      ],
+      "onlyThese": false
+    },
+    {
+      "id": "RQ070-preis",
+      "document": "dokumente/RQ070-preis/request.json",
+      "request": null,
+      "readable": true,
+      "valid": false,
+      "mustReport": [
+        "RQ070"
+      ],
+      "onlyThese": false
+    },
+    {
+      "id": "RQ070-preis_in_erweiterung",
+      "document": "dokumente/RQ070-preis_in_erweiterung/request.json",
+      "request": null,
+      "readable": true,
+      "valid": false,
+      "mustReport": [
+        "RQ070"
+      ],
+      "onlyThese": false
+    },
+    {
+      "id": "RQ070-waehrung_ganz",
+      "document": "dokumente/RQ070-waehrung_ganz/request.json",
+      "request": null,
+      "readable": true,
+      "valid": false,
+      "mustReport": [
+        "RQ070"
+      ],
+      "onlyThese": false
+    },
+    {
+      "id": "RQ071-werkstatt",
+      "document": "dokumente/RQ071-werkstatt/request.json",
+      "request": null,
+      "readable": true,
+      "valid": false,
+      "mustReport": [
+        "RQ071"
+      ],
+      "onlyThese": false
+    },
+    {
+      "id": "RQ080-empb_ohne_plan",
+      "document": "dokumente/RQ080-empb_ohne_plan/request.json",
+      "request": null,
+      "readable": true,
+      "valid": true,
+      "mustReport": [
+        "RQ080"
+      ],
+      "onlyThese": false
+    },
+    {
+      "id": "RQ081-kritisch_ohne_punkt",
+      "document": "dokumente/RQ081-kritisch_ohne_punkt/request.json",
+      "request": null,
+      "readable": true,
+      "valid": true,
+      "mustReport": [
+        "RQ081"
+      ],
+      "onlyThese": false
+    },
+    {
+      "id": "RQ082-ohne_menge",
+      "document": "dokumente/RQ082-ohne_menge/request.json",
+      "request": null,
+      "readable": true,
+      "valid": false,
+      "mustReport": [
+        "RQ082"
+      ],
+      "onlyThese": false
+    },
+    {
+      "id": "RQ083-ohne_termin",
+      "document": "dokumente/RQ083-ohne_termin/request.json",
+      "request": null,
+      "readable": true,
+      "valid": true,
+      "mustReport": [
+        "RQ083"
+      ],
+      "onlyThese": false
+    },
+    {
+      "id": "RQ090-entwurf",
+      "document": "dokumente/RQ090-entwurf/request.json",
+      "request": null,
+      "readable": true,
+      "valid": true,
+      "mustReport": [
+        "RQ090"
+      ],
+      "onlyThese": false
+    },
+    {
+      "id": "RQ091-unbestaetigt",
+      "document": "dokumente/RQ091-unbestaetigt/request.json",
+      "request": null,
+      "readable": true,
+      "valid": true,
+      "mustReport": [
+        "RQ091"
+      ],
+      "onlyThese": false
+    },
+    {
+      "id": "RQ091-agent_ohne_sicherheit",
+      "document": "dokumente/RQ091-agent_ohne_sicherheit/request.json",
+      "request": null,
+      "readable": true,
+      "valid": true,
+      "mustReport": [
+        "RQ091"
+      ],
+      "onlyThese": false
+    },
+    {
+      "id": "RQ092-einheitscode",
+      "document": "dokumente/RQ092-einheitscode/request.json",
+      "request": null,
+      "readable": true,
+      "valid": true,
+      "mustReport": [
+        "RQ092"
+      ],
+      "onlyThese": false
+    },
+    {
+      "id": "RS001-schema",
+      "document": "dokumente/RS001-schema/response.json",
+      "request": "dokumente/RS001-schema/request.json",
+      "readable": true,
+      "valid": false,
+      "mustReport": [
+        "RS001"
+      ],
+      "onlyThese": false
+    },
+    {
+      "id": "RS010-anderer_teilbrief",
+      "document": "dokumente/RS010-anderer_teilbrief/response.json",
+      "request": "dokumente/RS010-anderer_teilbrief/request.json",
+      "readable": true,
+      "valid": false,
+      "mustReport": [
+        "RS010"
+      ],
+      "onlyThese": false
+    },
+    {
+      "id": "RS010-andere_kennung",
+      "document": "dokumente/RS010-andere_kennung/response.json",
+      "request": "dokumente/RS010-andere_kennung/request.json",
+      "readable": true,
+      "valid": false,
+      "mustReport": [
+        "RS010"
+      ],
+      "onlyThese": false
+    },
+    {
+      "id": "RS011-ohne_teilbrief",
+      "document": "dokumente/RS011-ohne_teilbrief/response.json",
+      "request": null,
+      "readable": true,
+      "valid": true,
+      "mustReport": [
+        "RS011"
+      ],
+      "onlyThese": false
+    },
+    {
+      "id": "RS012-merkmal_unbekannt",
+      "document": "dokumente/RS012-merkmal_unbekannt/response.json",
+      "request": "dokumente/RS012-merkmal_unbekannt/request.json",
+      "readable": true,
+      "valid": false,
+      "mustReport": [
+        "RS012"
+      ],
+      "onlyThese": false
+    },
+    {
+      "id": "RS012-frage_merkmal_unbekannt",
+      "document": "dokumente/RS012-frage_merkmal_unbekannt/response.json",
+      "request": "dokumente/RS012-frage_merkmal_unbekannt/request.json",
+      "readable": true,
+      "valid": false,
+      "mustReport": [
+        "RS012"
+      ],
+      "onlyThese": false
+    },
+    {
+      "id": "RS013-bezug_unbekannt",
+      "document": "dokumente/RS013-bezug_unbekannt/response.json",
+      "request": "dokumente/RS013-bezug_unbekannt/request.json",
+      "readable": true,
+      "valid": false,
+      "mustReport": [
+        "RS013"
+      ],
+      "onlyThese": false
+    },
+    {
+      "id": "RS013-zeugnis_unbekannt",
+      "document": "dokumente/RS013-zeugnis_unbekannt/response.json",
+      "request": "dokumente/RS013-zeugnis_unbekannt/request.json",
+      "readable": true,
+      "valid": false,
+      "mustReport": [
+        "RS013"
+      ],
+      "onlyThese": false
+    },
+    {
+      "id": "RS013-menge_unbekannt",
+      "document": "dokumente/RS013-menge_unbekannt/response.json",
+      "request": "dokumente/RS013-menge_unbekannt/request.json",
+      "readable": true,
+      "valid": false,
+      "mustReport": [
+        "RS013"
+      ],
+      "onlyThese": false
+    },
+    {
+      "id": "RS014-anforderung_fehlt",
+      "document": "dokumente/RS014-anforderung_fehlt/response.json",
+      "request": "dokumente/RS014-anforderung_fehlt/request.json",
+      "readable": true,
+      "valid": true,
+      "mustReport": [
+        "RS014"
+      ],
+      "onlyThese": false
+    },
+    {
+      "id": "RS015-teilbrief_ungueltig",
+      "document": "dokumente/RS015-teilbrief_ungueltig/response.json",
+      "request": "dokumente/RS015-teilbrief_ungueltig/request.json",
+      "readable": true,
+      "valid": true,
+      "mustReport": [
+        "RS015"
+      ],
+      "onlyThese": false
+    },
+    {
+      "id": "RS020-zu_mild",
+      "document": "dokumente/RS020-zu_mild/response.json",
+      "request": "dokumente/RS020-zu_mild/request.json",
+      "readable": true,
+      "valid": false,
+      "mustReport": [
+        "RS020"
+      ],
+      "onlyThese": false
+    },
+    {
+      "id": "RS021-zu_streng",
+      "document": "dokumente/RS021-zu_streng/response.json",
+      "request": "dokumente/RS021-zu_streng/request.json",
+      "readable": true,
+      "valid": true,
+      "mustReport": [
+        "RS021"
+      ],
+      "onlyThese": false
+    },
+    {
+      "id": "RS022-aenderung_ohne_punkt",
+      "document": "dokumente/RS022-aenderung_ohne_punkt/response.json",
+      "request": "dokumente/RS022-aenderung_ohne_punkt/request.json",
+      "readable": true,
+      "valid": false,
+      "mustReport": [
+        "RS022"
+      ],
+      "onlyThese": false
+    },
+    {
+      "id": "RS023-rueckfrage_ohne_frage",
+      "document": "dokumente/RS023-rueckfrage_ohne_frage/response.json",
+      "request": "dokumente/RS023-rueckfrage_ohne_frage/request.json",
+      "readable": true,
+      "valid": false,
+      "mustReport": [
+        "RS023"
+      ],
+      "onlyThese": false
+    },
+    {
+      "id": "RS024-ohne_grund",
+      "document": "dokumente/RS024-ohne_grund/response.json",
+      "request": "dokumente/RS024-ohne_grund/request.json",
+      "readable": true,
+      "valid": false,
+      "mustReport": [
+        "RS024"
+      ],
+      "onlyThese": false
+    },
+    {
+      "id": "RS025-ohne_vorschlag",
+      "document": "dokumente/RS025-ohne_vorschlag/response.json",
+      "request": "dokumente/RS025-ohne_vorschlag/request.json",
+      "readable": true,
+      "valid": true,
+      "mustReport": [
+        "RS025"
+      ],
+      "onlyThese": false
+    },
+    {
+      "id": "RS026-vorschlag_abmass",
+      "document": "dokumente/RS026-vorschlag_abmass/response.json",
+      "request": "dokumente/RS026-vorschlag_abmass/request.json",
+      "readable": true,
+      "valid": false,
+      "mustReport": [
+        "RS026"
+      ],
+      "onlyThese": false
+    },
+    {
+      "id": "RS027-doppelt",
+      "document": "dokumente/RS027-doppelt/response.json",
+      "request": "dokumente/RS027-doppelt/request.json",
+      "readable": true,
+      "valid": false,
+      "mustReport": [
+        "RS027"
+      ],
+      "onlyThese": false
+    },
+    {
+      "id": "RS028-frage_doppelt",
+      "document": "dokumente/RS028-frage_doppelt/response.json",
+      "request": "dokumente/RS028-frage_doppelt/request.json",
+      "readable": true,
+      "valid": false,
+      "mustReport": [
+        "RS028"
+      ],
+      "onlyThese": false
+    },
+    {
+      "id": "RS030-datum",
+      "document": "dokumente/RS030-datum/response.json",
+      "request": "dokumente/RS030-datum/request.json",
+      "readable": true,
+      "valid": false,
+      "mustReport": [
+        "RS030"
+      ],
+      "onlyThese": false
+    },
+    {
+      "id": "RS030-issued_datum",
+      "document": "dokumente/RS030-issued_datum/response.json",
+      "request": "dokumente/RS030-issued_datum/request.json",
+      "readable": true,
+      "valid": false,
+      "mustReport": [
+        "RS030"
+      ],
+      "onlyThese": false
+    },
+    {
+      "id": "RS031-gueltig_vorher",
+      "document": "dokumente/RS031-gueltig_vorher/response.json",
+      "request": "dokumente/RS031-gueltig_vorher/request.json",
+      "readable": true,
+      "valid": false,
+      "mustReport": [
+        "RS031"
+      ],
+      "onlyThese": false
+    },
+    {
+      "id": "RS032-aelter",
+      "document": "dokumente/RS032-aelter/response.json",
+      "request": "dokumente/RS032-aelter/request.json",
+      "readable": true,
+      "valid": true,
+      "mustReport": [
+        "RS032"
+      ],
+      "onlyThese": false
+    },
+    {
+      "id": "RS070-preis",
+      "document": "dokumente/RS070-preis/response.json",
+      "request": "dokumente/RS070-preis/request.json",
+      "readable": true,
+      "valid": false,
+      "mustReport": [
+        "RS070"
+      ],
+      "onlyThese": false
+    },
+    {
+      "id": "RS070-preis_erweiterung",
+      "document": "dokumente/RS070-preis_erweiterung/response.json",
+      "request": "dokumente/RS070-preis_erweiterung/request.json",
+      "readable": true,
+      "valid": false,
+      "mustReport": [
+        "RS070"
+      ],
+      "onlyThese": false
+    },
+    {
+      "id": "RS071-werkstatt",
+      "document": "dokumente/RS071-werkstatt/response.json",
+      "request": "dokumente/RS071-werkstatt/request.json",
+      "readable": true,
+      "valid": false,
+      "mustReport": [
+        "RS071"
+      ],
+      "onlyThese": false
+    },
+    {
+      "id": "L-nan",
+      "document": "dokumente/L-nan/request.json",
+      "request": null,
+      "readable": false
+    },
+    {
+      "id": "L-infinity",
+      "document": "dokumente/L-infinity/request.json",
+      "request": null,
+      "readable": false
+    },
+    {
+      "id": "L-doppelter-schluessel",
+      "document": "dokumente/L-doppelter-schluessel/request.json",
+      "request": null,
+      "readable": false
+    },
+    {
+      "id": "L-ganzzahl-zu-gross",
+      "document": "dokumente/L-ganzzahl-zu-gross/request.json",
+      "request": null,
+      "readable": false
+    },
+    {
+      "id": "L-kein-objekt",
+      "document": "dokumente/L-kein-objekt/request.json",
+      "request": null,
+      "readable": false
+    },
+    {
+      "id": "L-kein-utf8",
+      "document": "dokumente/L-kein-utf8/request.json",
+      "request": null,
+      "readable": false
+    },
+    {
+      "id": "L-container-pfad-hinaus",
+      "document": "dokumente/L-container-pfad-hinaus/anfrage.partask",
+      "request": null,
+      "readable": false
+    },
+    {
+      "id": "L-container-ohne-dokument",
+      "document": "dokumente/L-container-ohne-dokument/anfrage.partask",
+      "request": null,
+      "readable": false
+    },
+    {
+      "id": "L-container-kaputt",
+      "document": "dokumente/L-container-kaputt/anfrage.partask",
+      "request": null,
+      "readable": false
+    },
+    {
+      "id": "OK-buchse-container",
+      "document": "dokumente/OK-buchse-container/buchse.partask",
+      "request": null,
+      "readable": true,
+      "valid": true,
+      "mustReport": [],
+      "onlyThese": true
+    }
+  ],
+  "fingerprints": [
+    {
+      "document": "fingerabdruck/jcs-grenzfaelle.json",
+      "sha256": "1c319f4150df42ac66361d1b8731f39abbc6cf357867dbfc62637732b510f301"
+    },
+    {
+      "document": "dokumente/OK-buchse/request.json",
+      "sha256": "f47d95234d0c4e0741207579c6fa582adfb326820bd11ea624b2d41a7dae6a7a"
+    },
+    {
+      "document": "dokumente/OK-welle-entwurf/request.json",
+      "sha256": "aa7b776dce66135ea94a6ee4ac7deb8856518c0c9e7abf8748b995b90ad1c13b"
+    },
+    {
+      "document": "dokumente/OK-flansch/request.json",
+      "sha256": "e510b12dcdb0e172f292fda798f51bcc21c48938c69f89aabfb35b4ddefeaba7"
+    },
+    {
+      "document": "dokumente/OK-buchse-antwort/response.json",
+      "sha256": "12e3d3634799716da0f6bc879a00f4c0c38f3ae00f5c31fb1c4e3911da2e4f8a"
+    }
+  ]
+}

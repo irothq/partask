@@ -1,0 +1,134 @@
+{
+  "@context": "https://irot.com/partask/v0.1/context.jsonld",
+  "@type": "Request",
+  "specVersion": "0.1",
+  "id": "urn:uuid:4f5a25c2-cddd-597d-8fab-f64acd6d162b",
+  "issued": "2026-11-09T08:15:00+01:00",
+  "status": "issued",
+  "language": "de",
+  "responseBy": "2026-11-16",
+  "requester": {
+    "organization": "Beispiel Metallbau GmbH",
+    "email": "einkauf@example.com",
+    "country": "DE",
+    "reference": "ANF-2026-0902"
+  },
+  "part": {
+    "designation": "Winkelblech",
+    "partNumber": "BSP-5120",
+    "drawing": {
+      "number": "Z-5120",
+      "revision": "A"
+    }
+  },
+  "material": {
+    "standard": "EN 10027-1",
+    "designation": "S235JR",
+    "form": "Blech 3 mm",
+    "alternativesAllowed": true
+  },
+  "generalTolerance": {
+    "standard": "ISO 2768",
+    "designation": "mK"
+  },
+  "features": [
+    {
+      "id": "L1",
+      "kind": "dimension",
+      "balloon": "1",
+      "nominal": "8.5",
+      "unit": "mm",
+      "diameter": true,
+      "upper": "0.1",
+      "lower": "-0.1"
+    },
+    {
+      "id": "L2",
+      "kind": "dimension",
+      "balloon": "2",
+      "nominal": "90",
+      "unit": "deg",
+      "upper": "1",
+      "lower": "-1"
+    },
+    {
+      "id": "L3",
+      "kind": "dimension",
+      "balloon": "3",
+      "nominal": "60",
+      "unit": "mm",
+      "upper": "0.15",
+      "lower": "-0.15",
+      "critical": true
+    },
+    {
+      "id": "L4",
+      "kind": "geometric",
+      "balloon": "4",
+      "characteristic": "flatness",
+      "tolerance": "0.5",
+      "unit": "mm"
+    },
+    {
+      "id": "L5",
+      "kind": "other",
+      "balloon": "5",
+      "description": "Kanten entgraten, Schnittkanten gebrochen"
+    }
+  ],
+  "treatments": [
+    {
+      "id": "T1",
+      "kind": "coating",
+      "designation": "Pulverbeschichtung RAL 7035",
+      "order": 1,
+      "parameters": [
+        {
+          "name": "thickness",
+          "min": "60",
+          "max": "80",
+          "unit": "µm"
+        }
+      ]
+    }
+  ],
+  "quantities": [
+    {
+      "quantity": "200",
+      "unit": "C62"
+    },
+    {
+      "quantity": "1000",
+      "unit": "C62"
+    }
+  ],
+  "delivery": {
+    "firstDate": "2027-01-25",
+    "lastDate": "2027-02-12"
+  },
+  "certificates": [
+    {
+      "kind": "EN10204-2.2",
+      "scope": "material"
+    },
+    {
+      "kind": "RoHS"
+    }
+  ],
+  "inspectionPlan": {
+    "items": [
+      {
+        "feature": "L3",
+        "method": "Messschieber",
+        "sampling": "5 je Los"
+      }
+    ],
+    "resultsFormat": "CSV"
+  },
+  "packaging": {
+    "description": "Palette, Teile einzeln getrennt, kratzfrei"
+  },
+  "marking": {
+    "description": "Teilenummer eingelasert"
+  }
+}

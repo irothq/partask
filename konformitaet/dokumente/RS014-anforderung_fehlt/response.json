@@ -1,0 +1,68 @@
+{
+  "@context": "https://irot.com/partask/v0.1/context.jsonld",
+  "@type": "Response",
+  "specVersion": "0.1",
+  "id": "urn:uuid:5eaca7c0-9f5e-59b4-be3d-ffe1069b647f",
+  "issued": "2026-11-06T11:05:00+01:00",
+  "language": "de",
+  "inResponseTo": {
+    "id": "urn:uuid:64748cc5-ce6f-5740-807c-2de2dc00307f",
+    "sha256": "043f5d9d845c10e57edc9619e15a39158a2986964e60310b16c8463cb4f62348"
+  },
+  "responder": {
+    "organization": "Beispiel Drehteile",
+    "email": "anfrage@example.org",
+    "country": "DE"
+  },
+  "verdict": "feasible_with_changes",
+  "perRequirement": [
+    {
+      "requirement": "material",
+      "verdict": "feasible"
+    },
+    {
+      "requirement": "certificate",
+      "ref": "EN10204-3.1",
+      "verdict": "feasible"
+    },
+    {
+      "requirement": "certificate",
+      "ref": "EMPB",
+      "verdict": "feasible"
+    },
+    {
+      "requirement": "treatment",
+      "ref": "T1",
+      "verdict": "feasible"
+    },
+    {
+      "requirement": "quantity",
+      "ref": "1",
+      "verdict": "feasible"
+    },
+    {
+      "requirement": "delivery",
+      "verdict": "feasible"
+    },
+    {
+      "requirement": "marking",
+      "verdict": "feasible"
+    }
+  ],
+  "perFeature": [
+    {
+      "feature": "B1",
+      "verdict": "feasible"
+    },
+    {
+      "feature": "B3",
+      "verdict": "feasible_with_changes",
+      "reason": "TOLERANCE_NOT_ACHIEVABLE",
+      "proposedChange": {
+        "text": "Zylinderform 0,01 statt 0,005"
+      }
+    }
+  ],
+  "validUntil": "2026-12-06",
+  "nonBinding": true
+}

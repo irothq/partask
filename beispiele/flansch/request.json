@@ -1,0 +1,31 @@
+{
+  "@context": "https://irot.com/partask/v0.1/context.jsonld",
+  "@type": "Request",
+  "specVersion": "0.1",
+  "id": "urn:uuid:b146dacc-6461-5ea7-9a6a-fbc2387c6859",
+  "issued": "2026-11-06T12:00:00Z",
+  "status": "issued",
+  "language": "en",
+  "part": {
+    "designation": "Flange",
+    "drawing": {
+      "number": "F-200"
+    }
+  },
+  "material": {
+    "standard": "EN 573-3",
+    "designation": "EN AW-6082 T6"
+  },
+  "generalTolerance": {
+    "standard": "ISO 2768",
+    "designation": "f"
+  },
+  "quantities": [
+    {
+      "quantity": "20"
+    }
+  ],
+  "delivery": {
+    "firstDate": "2026-12-18"
+  }
+}

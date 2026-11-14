@@ -1,0 +1,24 @@
+version = 1
+SPDX-PackageName = "partask"
+
+# Code, tests and everything not listed below: Apache-2.0.
+[[annotations]]
+path = "**"
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 irot"
+SPDX-License-Identifier = "Apache-2.0"
+
+# Specification, schemas, JSON-LD context, example documents and conformance corpus: CC BY 4.0.
+[[annotations]]
+path = [
+    "docs/SPEC.md",
+    "partask/schema/**",
+    "beispiele/*/*",
+    "konformitaet/README.md",
+    "konformitaet/faelle.json",
+    "konformitaet/dokumente/**",
+    "konformitaet/fingerabdruck/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 irot"
+SPDX-License-Identifier = "CC-BY-4.0"

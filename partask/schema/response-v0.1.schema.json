@@ -1,0 +1,316 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://irot.com/partask/v0.1/response.schema.json",
+  "title": "PartAsk Response",
+  "description": "A shop's response to a PartAsk request: feasible / feasible with changes / not feasible / needs clarification, per requirement and per feature, with reason code. Non-binding, no price.",
+  "type": "object",
+  "required": [
+    "@context",
+    "@type",
+    "specVersion",
+    "id",
+    "issued",
+    "inResponseTo",
+    "responder",
+    "verdict",
+    "nonBinding"
+  ],
+  "properties": {
+    "@context": {
+      "anyOf": [
+        {
+          "const": "https://irot.com/partask/v0.1/context.jsonld"
+        },
+        {
+          "type": "array"
+        },
+        {
+          "type": "object"
+        }
+      ]
+    },
+    "@type": {
+      "const": "Response"
+    },
+    "specVersion": {
+      "const": "0.1"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+    },
+    "issued": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}(:[0-9]{2}(\\.[0-9]+)?)?(Z|[+-][0-9]{2}:[0-9]{2})$"
+    },
+    "language": {
+      "type": "string",
+      "pattern": "^[a-z]{2}(-[A-Z]{2})?$"
+    },
+    "inResponseTo": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "sha256"
+      ]
+    },
+    "responder": {
+      "$ref": "#/$defs/organization"
+    },
+    "verdict": {
+      "enum": [
+        "feasible",
+        "feasible_with_changes",
+        "not_feasible",
+        "needs_clarification"
+      ]
+    },
+    "perRequirement": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "requirement": {
+            "enum": [
+              "geometry",
+              "drawing",
+              "material",
+              "generalTolerance",
+              "treatment",
+              "certificate",
+              "inspectionPlan",
+              "quantity",
+              "delivery",
+              "packaging",
+              "marking"
+            ]
+          },
+          "ref": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "verdict": {
+            "enum": [
+              "feasible",
+              "feasible_with_changes",
+              "not_feasible",
+              "needs_clarification"
+            ]
+          },
+          "reason": {
+            "enum": [
+              "TOLERANCE_NOT_ACHIEVABLE",
+              "SURFACE_NOT_ACHIEVABLE",
+              "GEOMETRY_NOT_MANUFACTURABLE",
+              "SIZE_OUT_OF_RANGE",
+              "MATERIAL_NOT_AVAILABLE",
+              "MATERIAL_ALTERNATIVE_PROPOSED",
+              "TREATMENT_NOT_OFFERED",
+              "CERTIFICATE_NOT_OFFERED",
+              "INSPECTION_METHOD_NOT_AVAILABLE",
+              "QUANTITY_BELOW_MINIMUM",
+              "QUANTITY_ABOVE_MAXIMUM",
+              "DATE_NOT_ACHIEVABLE",
+              "DRAWING_INCONSISTENT",
+              "INFORMATION_MISSING",
+              "CLARIFICATION_NEEDED",
+              "OTHER"
+            ]
+          },
+          "proposedChange": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          },
+          "note": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "requirement",
+          "verdict"
+        ]
+      }
+    },
+    "perFeature": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "feature": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_.-]{1,40}$"
+          },
+          "verdict": {
+            "enum": [
+              "feasible",
+              "feasible_with_changes",
+              "not_feasible",
+              "needs_clarification"
+            ]
+          },
+          "reason": {
+            "enum": [
+              "TOLERANCE_NOT_ACHIEVABLE",
+              "SURFACE_NOT_ACHIEVABLE",
+              "GEOMETRY_NOT_MANUFACTURABLE",
+              "SIZE_OUT_OF_RANGE",
+              "MATERIAL_NOT_AVAILABLE",
+              "MATERIAL_ALTERNATIVE_PROPOSED",
+              "TREATMENT_NOT_OFFERED",
+              "CERTIFICATE_NOT_OFFERED",
+              "INSPECTION_METHOD_NOT_AVAILABLE",
+              "QUANTITY_BELOW_MINIMUM",
+              "QUANTITY_ABOVE_MAXIMUM",
+              "DATE_NOT_ACHIEVABLE",
+              "DRAWING_INCONSISTENT",
+              "INFORMATION_MISSING",
+              "CLARIFICATION_NEEDED",
+              "OTHER"
+            ]
+          },
+          "proposedChange": {
+            "type": "object",
+            "properties": {
+              "upper": {
+                "type": "string",
+                "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+              },
+              "lower": {
+                "type": "string",
+                "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+              },
+              "text": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2000
+              }
+            },
+            "additionalProperties": false,
+            "dependentRequired": {
+              "upper": [
+                "lower"
+              ],
+              "lower": [
+                "upper"
+              ]
+            },
+            "minProperties": 1
+          },
+          "note": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "feature",
+          "verdict"
+        ]
+      }
+    },
+    "questions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_.-]{1,40}$"
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          },
+          "feature": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_.-]{1,40}$"
+          },
+          "requirement": {
+            "enum": [
+              "geometry",
+              "drawing",
+              "material",
+              "generalTolerance",
+              "treatment",
+              "certificate",
+              "inspectionPlan",
+              "quantity",
+              "delivery",
+              "packaging",
+              "marking"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "text"
+        ]
+      }
+    },
+    "validUntil": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "nonBinding": {
+      "const": true
+    },
+    "note": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+    },
+    "extensions": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "organization": {
+      "type": "object",
+      "properties": {
+        "organization": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "email": {
+          "type": "string",
+          "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$",
+          "maxLength": 254
+        },
+        "country": {
+          "type": "string",
+          "pattern": "^[A-Z]{2}$"
+        },
+        "reference": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "organization"
+      ]
+    }
+  }
+}

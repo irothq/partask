@@ -1,0 +1,162 @@
+{
+  "@context": "https://irot.com/partask/v0.1/context.jsonld",
+  "@type": "Request",
+  "specVersion": "0.1",
+  "id": "urn:uuid:64748cc5-ce6f-5740-807c-2de2dc00307f",
+  "issued": "2026-11-06T09:30:00+01:00",
+  "status": "issued",
+  "language": "de",
+  "responseBy": "2026-11-13",
+  "requester": {
+    "organization": "Beispiel Maschinenbau GmbH",
+    "email": "einkauf@example.com",
+    "country": "DE",
+    "reference": "ANF-2026-0815"
+  },
+  "part": {
+    "designation": "Buchse",
+    "partNumber": "BSP-4711",
+    "drawing": {
+      "number": "Z-4711",
+      "revision": "B"
+    },
+    "geometry": {
+      "attachment": "step",
+      "unit": "mm",
+      "boundingBox": {
+        "x": "40",
+        "y": "40",
+        "z": "25"
+      },
+      "approximate": true
+    }
+  },
+  "generalTolerance": {
+    "standard": "ISO 2768",
+    "designation": "mK"
+  },
+  "features": [
+    {
+      "id": "B1",
+      "kind": "dimension",
+      "balloon": "1",
+      "nominal": "20",
+      "unit": "mm",
+      "diameter": true,
+      "upper": "0.021",
+      "lower": "0",
+      "fitClass": "H7",
+      "critical": true
+    },
+    {
+      "id": "B2",
+      "kind": "dimension",
+      "balloon": "2",
+      "nominal": "40",
+      "unit": "mm",
+      "diameter": true,
+      "upper": "0",
+      "lower": "-0.1"
+    },
+    {
+      "id": "B3",
+      "kind": "geometric",
+      "balloon": "3",
+      "characteristic": "cylindricity",
+      "tolerance": "0.005",
+      "unit": "mm",
+      "critical": true
+    },
+    {
+      "id": "B4",
+      "kind": "roughness",
+      "balloon": "4",
+      "parameter": "Ra",
+      "max": "0.8",
+      "unit": "µm"
+    },
+    {
+      "id": "B5",
+      "kind": "thread",
+      "balloon": "5",
+      "designation": "M6-6H",
+      "length": "10"
+    }
+  ],
+  "treatments": [
+    {
+      "id": "T1",
+      "kind": "surface",
+      "designation": "Glasperlstrahlen",
+      "order": 1
+    }
+  ],
+  "quantities": [
+    {
+      "quantity": "500",
+      "unit": "C62",
+      "lots": 2,
+      "callOff": true
+    }
+  ],
+  "delivery": {
+    "firstDate": "2027-01-15",
+    "lastDate": "2027-03-15"
+  },
+  "certificates": [
+    {
+      "kind": "EN10204-3.1",
+      "scope": "material"
+    },
+    {
+      "kind": "EMPB",
+      "standard": "VDA 2",
+      "level": 2
+    },
+    {
+      "kind": "RoHS"
+    }
+  ],
+  "inspectionPlan": {
+    "qif": {
+      "attachment": "qif"
+    },
+    "items": [
+      {
+        "feature": "B1",
+        "method": "Messdorn",
+        "sampling": "5 je Los"
+      },
+      {
+        "feature": "B3",
+        "method": "Formprüfgerät",
+        "sampling": "1 je Los"
+      }
+    ],
+    "resultsFormat": "QIF"
+  },
+  "packaging": {
+    "description": "KLT 4314, lagenweise mit Zwischenlage"
+  },
+  "marking": {
+    "description": "Etikett mit Teilenummer und Charge am Behälter"
+  },
+  "attachments": [
+    {
+      "id": "step",
+      "role": "geometry",
+      "path": "buchse.stp",
+      "sha256": "de223633669c51a4ec9ee9a2a0e5319262ff001ed6ed83b9c8ac659f0cfde5c9",
+      "size": 798,
+      "mediaType": "model/step"
+    },
+    {
+      "id": "qif",
+      "role": "inspectionPlan",
+      "path": "buchse.qif",
+      "sha256": "a41e58a7017bd130191af878ca7c7b86058232bf38f880353b1aa8762327beb8",
+      "size": 620,
+      "mediaType": "application/xml"
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "@context": "https://irot.com/partask/v0.1/context.jsonld",
+  "@type": "Response",
+  "specVersion": "0.1",
+  "id": "urn:uuid:9557d3f4-4832-5aa3-a5da-39d5cb71f9c5",
+  "issued": "2026-11-10T14:20:00+01:00",
+  "language": "de",
+  "inResponseTo": {
+    "id": "urn:uuid:4f5a25c2-cddd-597d-8fab-f64acd6d162b",
+    "sha256": "66e9ec99bded85dbc9093182d185836dd3d61adccc8abbacfbac4c734f21ef58"
+  },
+  "responder": {
+    "organization": "Beispiel Laser und Kanttechnik",
+    "email": "anfrage@example.org",
+    "country": "DE"
+  },
+  "verdict": "needs_clarification",
+  "perRequirement": [
+    {
+      "requirement": "material",
+      "verdict": "feasible"
+    },
+    {
+      "requirement": "treatment",
+      "ref": "T1",
+      "verdict": "needs_clarification",
+      "reason": "CLARIFICATION_NEEDED"
+    },
+    {
+      "requirement": "quantity",
+      "ref": "1",
+      "verdict": "feasible"
+    },
+    {
+      "requirement": "quantity",
+      "ref": "2",
+      "verdict": "feasible"
+    },
+    {
+      "requirement": "certificate",
+      "ref": "EN10204-2.2",
+      "verdict": "feasible"
+    }
+  ],
+  "perFeature": [
+    {
+      "feature": "L2",
+      "verdict": "feasible"
+    },
+    {
+      "feature": "L3",
+      "verdict": "feasible"
+    },
+    {
+      "feature": "L4",
+      "verdict": "feasible_with_changes",
+      "reason": "TOLERANCE_NOT_ACHIEVABLE",
+      "proposedChange": {
+        "text": "Ebenheit 1,0 statt 0,5 (Blech 3 mm, Richten nicht vorgesehen)"
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "Q1",
+      "text": "Pulverbeschichtung einseitig oder beidseitig?",
+      "requirement": "treatment"
+    }
+  ],
+  "validUntil": "2026-12-10",
+  "nonBinding": true
+}

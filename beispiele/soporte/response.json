@@ -1,0 +1,65 @@
+{
+  "@context": "https://irot.com/partask/v0.1/context.jsonld",
+  "@type": "Response",
+  "specVersion": "0.1",
+  "id": "urn:uuid:83f276a9-b0af-5791-9e56-488f96ff4e64",
+  "issued": "2026-11-10T10:05:00+01:00",
+  "language": "es",
+  "inResponseTo": {
+    "id": "urn:uuid:c51caca2-e032-5260-a166-b9c4b3a10237",
+    "sha256": "ca8ab3fb4d04134b3a31d537cdab267009c1c4a333d0a856cd4da25437b90f19"
+  },
+  "responder": {
+    "organization": "Ejemplo Mecanizados Norte",
+    "email": "oferta@example.es",
+    "country": "ES"
+  },
+  "verdict": "not_feasible",
+  "perRequirement": [
+    {
+      "requirement": "material",
+      "verdict": "feasible"
+    },
+    {
+      "requirement": "treatment",
+      "ref": "T1",
+      "verdict": "not_feasible",
+      "reason": "TREATMENT_NOT_OFFERED",
+      "note": "El anodizado no forma parte de nuestro alcance."
+    },
+    {
+      "requirement": "certificate",
+      "ref": "EN10204-3.1",
+      "verdict": "feasible"
+    },
+    {
+      "requirement": "quantity",
+      "ref": "1",
+      "verdict": "feasible"
+    },
+    {
+      "requirement": "delivery",
+      "verdict": "feasible"
+    }
+  ],
+  "perFeature": [
+    {
+      "feature": "S1",
+      "verdict": "feasible"
+    },
+    {
+      "feature": "S2",
+      "verdict": "feasible"
+    },
+    {
+      "feature": "S3",
+      "verdict": "feasible_with_changes",
+      "reason": "TOLERANCE_NOT_ACHIEVABLE",
+      "proposedChange": {
+        "text": "Planitud 0,05 en lugar de 0,02"
+      }
+    }
+  ],
+  "validUntil": "2026-12-10",
+  "nonBinding": true
+}

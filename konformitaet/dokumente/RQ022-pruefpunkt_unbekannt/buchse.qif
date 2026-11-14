@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- synthetisch: erfundener Pruefplan fuer die Beispiele des PartAsk-Formats -->
+<QIFDocument xmlns="http://qifstandards.org/xsd/qif3" versionQIF="3.0.0" idMax="4">
+  <Characteristics>
+    <CharacteristicItems n="3">
+      <DiameterCharacteristicItem id="1"><Name>B1 Bohrung 20</Name></DiameterCharacteristicItem>
+      <DiameterCharacteristicItem id="2"><Name>B2 Aussen 40</Name></DiameterCharacteristicItem>
+      <CylindricityCharacteristicItem id="3"><Name>B3 Zylinderform</Name></CylindricityCharacteristicItem>
+    </CharacteristicItems>
+  </Characteristics>
+</QIFDocument>
