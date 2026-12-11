@@ -15,6 +15,7 @@ from contextlib import contextmanager
 from pathlib import Path
 
 from . import paket as paket_modul
+from .machbarkeit import BewertungsFehler
 from .pruefen import Ergebnis, pruefen
 
 
@@ -187,6 +188,26 @@ def befehl_aas(args: argparse.Namespace) -> int:
     return 0
 
 
+def befehl_bewerten(args: argparse.Namespace) -> int:
+    from .machbarkeit import bewerten
+
+    antwortender = {"organization": args.antwortender}
+    if args.email:
+        antwortender["email"] = args.email
+    if args.land:
+        antwortender["country"] = args.land
+    anfrage = _laden(args.datei).dokument
+    b = bewerten(anfrage, antwortender, sprache=args.sprache, gueltig_bis=args.gueltig_bis)
+    if b.antwort is None:
+        print(f"keine Antwort möglich: {len(b.offen)} Punkte der Anfrage sind noch nicht bewertet – das Urteil über "
+              "sie kommt von der Werkstatt (der Motor erfindet kein »machbar«)", file=sys.stderr)
+        return 1
+    _json_ausgeben(b.antwort, args.ausgabe)
+    print(f"Gesamturteil: {b.antwort['verdict']} · {len(b.antwort.get('questions', []))} Rückfragen · "
+          f"{len(b.offen)} Punkte offen", file=sys.stderr)
+    return 0
+
+
 def befehl_mcp(args: argparse.Namespace) -> int:
     try:
         from .mcp_server import server
@@ -247,6 +268,16 @@ def parser() -> argparse.ArgumentParser:
     a.add_argument("-o", "--ausgabe")
     a.set_defaults(f=befehl_aas)
 
+    a = u.add_parser("bewerten", help="Anfrage prüfen und die Antwort bauen, die sich aus ihr allein ergibt")
+    a.add_argument("datei")
+    a.add_argument("--antwortender", required=True, help="Name der Organisation, die antwortet")
+    a.add_argument("--email")
+    a.add_argument("--land", help="Ländercode, z. B. DE")
+    a.add_argument("--sprache", choices=["de", "en", "es"], help="Sprache der Rückfragen (Standard: die der Anfrage)")
+    a.add_argument("--gueltig-bis", help="JJJJ-MM-TT")
+    a.add_argument("-o", "--ausgabe")
+    a.set_defaults(f=befehl_bewerten)
+
     a = u.add_parser("mcp", help="MCP-Server starten")
     a.add_argument("--transport", choices=["stdio", "streamable-http"], default="stdio")
     a.set_defaults(f=befehl_mcp)
@@ -262,6 +293,9 @@ def main(argv: list[str] | None = None) -> int:
         return 2
     except AusgabeFehler as fehler:
         print(f"nicht schreibbar: {fehler}", file=sys.stderr)
+        return 2
+    except BewertungsFehler as fehler:
+        print(f"nicht bewertbar: {fehler}", file=sys.stderr)
         return 2
     except OSError as fehler:  # Eingabe fehlt, keine Leserechte …
         print(f"nicht lesbar: {fehler.filename or ''}: {fehler.strerror or fehler}", file=sys.stderr)

@@ -16,7 +16,7 @@ from mcp.client.client import Client
 from partask import mcp_server, paket
 
 WERKZEUGE = {"partask_vorlage", "partask_aus_zeichnung", "partask_pruefen", "partask_zusammenfassen",
-             "antwort_erstellen", "antwort_pruefen"}
+             "partask_bewerten", "antwort_erstellen", "antwort_pruefen"}
 
 
 async def _rufen(name: str, argumente: dict):

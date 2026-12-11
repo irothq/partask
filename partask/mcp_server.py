@@ -10,6 +10,7 @@ Werkzeuge (alle ohne Netz, ohne Dateisystem – Dateien kommen als Base64):
 * ``partask_aus_zeichnung`` – Entwurf aus PDF und/oder STEP
 * ``partask_pruefen`` – Prüfung mit Befunden
 * ``partask_zusammenfassen`` – Anfrage als kurze Textzeilen für ein Sprachmodell
+* ``partask_bewerten`` – Eigenprüfung der Anfrage: Rückfragen-Antwort oder die Liste der offenen Punkte
 * ``antwort_erstellen`` – Antwort einer Werkstatt mit richtigem Bezug (Kennung + Fingerabdruck)
 * ``antwort_pruefen`` – Prüfung einer Antwort, auf Wunsch gegen ihre Anfrage
 
@@ -31,6 +32,7 @@ from mcp.server.mcpserver.exceptions import ToolError
 
 from . import modell, paket, schema_bauen
 from .erzeugen import erzeugen_aus_bytes
+from .machbarkeit import BewertungsFehler, bewerten
 from .pruefen import pruefen
 from .viewer import merkmal_text
 
@@ -204,6 +206,22 @@ def server() -> MCPServer:
         _anzeigesprache(sprache)
         _schema_oder_fehler(dokument)
         return zusammenfassen(dokument, sprache)
+
+    @s.tool(description="Anfrage (Parameter »teilbrief«) auf das prüfen, was sich aus ihr allein ergibt: unbestätigte "
+                        "Werte, fehlende Toleranz, Maß größer als das Modell, fehlender Werkstoff oder Menge, Termin "
+                        "vor der Antwort, Erstmusterbericht ohne Prüfplan. Ergebnis: eine Antwort mit Rückfragen oder, "
+                        "wenn nichts zu beanstanden ist, keine Antwort und die Liste der noch nicht bewerteten Punkte "
+                        "(»offen«). Nie ein »machbar« ohne Urteil der Werkstatt, nie ein Urteil über Maschinen.")
+    def partask_bewerten(teilbrief: dict[str, Any], antwortender: dict[str, Any],
+                         sprache: str | None = None) -> dict[str, Any]:
+        if sprache is not None:
+            _anzeigesprache(sprache)
+        try:
+            b = bewerten(teilbrief, antwortender, sprache=sprache)
+        except BewertungsFehler as fehler:
+            raise WerkzeugFehler(str(fehler)) from fehler
+        return {"antwort": b.antwort, "offen": b.offen,
+                "urteile": [{"target": u.ziel, "verdict": u.urteil, "reason": u.grund} for u in b.urteile]}
 
     @s.tool(description="Antwort einer Werkstatt auf eine Anfrage (Parameter »teilbrief«) bauen und prüfen. "
                         "verdict: feasible | feasible_with_changes | not_feasible | needs_clarification. "

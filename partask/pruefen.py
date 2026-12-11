@@ -499,20 +499,30 @@ def _vollstaendigkeit(dok: dict, melde: _Sammler) -> None:
             melde("RQ092", f"/quantities/{i}/unit", q["unit"])
 
 
+def unbestaetigte_sicherheit(wert: Any) -> float | None:
+    """Sicherheit eines unbestätigten Werts, sonst ``None``.
+
+    Maschinell gelesen (Agent, Zeichnung, STEP, Import) und nicht bestätigt: Sicherheit unter der Schwelle.
+    Wer bestätigt, setzt »manual« oder die Sicherheit auf 1. Ein Agent ohne Angabe zählt als 0."""
+    quelle = wert.get("source") if isinstance(wert, dict) else None
+    if not isinstance(quelle, dict) or quelle.get("kind") == "manual":
+        return None
+    sicher = quelle.get("confidence")
+    if sicher is None and quelle.get("kind") == "agent":
+        sicher = 0.0
+    if isinstance(sicher, int | float) and sicher < BESTAETIGT_AB:
+        return float(sicher)
+    return None
+
+
 def _herkunft(dok: dict, melde: _Sammler) -> None:
     offen: list[tuple[str, float]] = []
 
     def gehe(wert: Any, pfad: str) -> None:
         if isinstance(wert, dict):
-            quelle = wert.get("source")
-            # Maschinell gelesen (Agent, Zeichnung, STEP, Import) und nicht bestätigt: Sicherheit unter der
-            # Schwelle. Wer bestätigt, setzt »manual« oder die Sicherheit auf 1.
-            if isinstance(quelle, dict) and quelle.get("kind") != "manual":
-                sicher = quelle.get("confidence")
-                if sicher is None and quelle.get("kind") == "agent":
-                    sicher = 0.0
-                if isinstance(sicher, int | float) and sicher < BESTAETIGT_AB:
-                    offen.append((pfad, sicher))
+            sicher = unbestaetigte_sicherheit(wert)
+            if sicher is not None:
+                offen.append((pfad, sicher))
             for k, v in wert.items():
                 if k != "source":
                     gehe(v, f"{pfad}/{k}")
